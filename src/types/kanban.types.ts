@@ -1,0 +1,24 @@
+export interface Board {
+  id: string
+  title: string
+  columnIds: string[]
+}
+
+export interface Columns {
+  id: string
+  title: string
+  cardIds: string[]
+}
+
+export interface Cards {
+  id: string
+  title: string
+  description: string
+  priority: "low" | "medium" | "high";
+}
+
+export interface KanbanState {
+  board: Board
+  columns: Record<string, Columns>
+  cards: Record<string, Cards>
+}
