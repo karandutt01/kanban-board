@@ -10,7 +10,7 @@ export interface Columns {
   cardIds: string[]
 }
 
-export interface Cards {
+export interface ICards {
   id: string
   title: string
   description: string
@@ -20,5 +20,5 @@ export interface Cards {
 export interface KanbanState {
   board: Board
   columns: Record<string, Columns>
-  cards: Record<string, Cards>
+  cards: Record<string, ICards>
 }
