@@ -4,9 +4,11 @@ import Cards from '../cards/Cards'
 interface ColumnProps {
   columnData: Columns
   cards: Record<string, ICards>;
+  onAddCard: (columnId: string) => void
+  onEdit: (columnId: string) => void
 }
 
-function Column({ columnData, cards }: ColumnProps) {
+function Column({ columnData, cards, onAddCard, onEdit }: ColumnProps) {
   return (
     <div className="min-w-72 w-72 shrink-0 rounded-xl bg-gray-100 p-3">
 
@@ -20,10 +22,17 @@ function Column({ columnData, cards }: ColumnProps) {
       <div className="space-y-3">
         {
           columnData.cardIds.map((cardId) => (
-            <Cards key={cardId} cardData={cards[cardId]} />
+            <>
+              <Cards key={cardId} cardData={cards[cardId]} onEdit={onEdit} />
+            </>
           ))
         }
       </div>
+
+      {/* Add Card Button */}
+      <button onClick={() => onAddCard(columnData.id)}>
+        Add Card +
+      </button>
     </div>
 
   )
