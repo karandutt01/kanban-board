@@ -4,7 +4,7 @@ import Board from './Board';
 import { useReducer, useState } from 'react';
 import { kanbanReducer } from '../../reducers/kanbanReducer';
 import CardModal from '../modal/CardModal';
-import type { ICards } from '../../types/kanban.types';
+import type { ICards, MoveCardPayload } from '../../types/kanban.types';
 
 function BoardPage() {
 
@@ -13,8 +13,6 @@ function BoardPage() {
   const [selectedColumnId, setSelectedColumnId] = useState<string | null>(null);
   const [isEditMode, setEditMode] = useState(false);
   const [selectedCardId, setSelectedCardId] = useState<string | null>(null);
-
-  console.log('kanbanState', state);
 
   const handleAddCardModal = (columnId: string) => {
     setIsAddCardModalOpen(true)
@@ -70,6 +68,34 @@ function BoardPage() {
     setSelectedCardId(null);
   }
 
+  function handleDelete(cardId: string) {
+    console.log('cardId', cardId)
+
+    if (!cardId) {
+      return;
+    }
+
+    dispatch({
+      type: "DELETE_CARD",
+      payload: {
+        cardId: cardId
+      }
+    })
+  }
+
+  function handleMoveCard({ cardId, sourceColumnId, destinationColumnId, destinationIndex }: MoveCardPayload) {
+
+    dispatch({
+      type: "MOVE_CARD",
+      payload: {
+        cardId: cardId,
+        sourceColumnId: sourceColumnId,
+        destinationColumnId: destinationColumnId,
+        destinationIndex: destinationIndex
+      }
+    })
+  }
+
   return (
     <>
       <div className='min-h-screen bg-gray-50 p-2 sm:p-6'>
@@ -78,7 +104,9 @@ function BoardPage() {
           columns={state.columns}
           cards={state.cards}
           onAddCard={handleAddCardModal}
-          onEdit={handleEdit} />
+          onEdit={handleEdit}
+          onDelete={handleDelete}
+          onMoveCard={handleMoveCard} />
         {
           isAddCardModalOpen && <CardModal
             isOpen={isAddCardModalOpen}

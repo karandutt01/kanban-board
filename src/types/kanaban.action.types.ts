@@ -1,4 +1,4 @@
-import type { ICards } from "./kanban.types"
+import type { ICards, MoveCardPayload } from "./kanban.types"
 
 export type kanbanAction = | {
   type: "ADD_CARD",
@@ -25,5 +25,12 @@ export type kanbanAction = | {
   payload: {
     cardId: string
   }
+}
+
+  |
+
+{
+  type: "MOVE_CARD",
+  payload: MoveCardPayload
 }
 

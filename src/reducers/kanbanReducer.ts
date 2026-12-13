@@ -105,6 +105,76 @@ export function kanbanReducer(state: KanbanState, action: kanbanAction): KanbanS
 
     }
 
+    case "MOVE_CARD":
+
+      const { cardId, sourceColumnId, destinationColumnId, destinationIndex } = action.payload
+
+      const sourceColumn = state.columns[sourceColumnId];
+      const destinationColumn = state.columns[destinationColumnId];
+
+      if (!cardId || !sourceColumn || !destinationColumn) {
+        return state
+      }
+
+      // Verify card exists
+      if (!state.cards[cardId]) {
+        return state;
+      }
+
+      // Verify card belongs to source column
+      if (!sourceColumn.cardIds.includes(cardId)) {
+        return state
+      }
+
+      // Remove card ID from source column
+      const removingCardIdFromSource = sourceColumn.cardIds.filter((existingCardId) => existingCardId != cardId);
+
+
+      //Case1: Same-column reordering
+      if (sourceColumnId === destinationColumnId) {
+
+        const updatedCardIds = [...removingCardIdFromSource];
+
+        const insertIndex = Math.max(0, Math.min(destinationIndex, updatedCardIds.length));
+
+        updatedCardIds.splice(insertIndex, 0, cardId);
+
+        return {
+          ...state,
+          columns: {
+            ...state.columns,
+            [sourceColumnId]: {
+              ...sourceColumn,
+              cardIds: updatedCardIds,
+            },
+          },
+        }
+      }
+
+
+      // Case2: Cross-column movement from one column to other column -> To-do -> In Progress
+      const updatedDestinationCardIds = [
+        ...destinationColumn.cardIds,
+      ];
+
+      const insertIndex = Math.max(0, Math.min(destinationIndex, updatedDestinationCardIds.length));
+      updatedDestinationCardIds.splice(insertIndex, 0, cardId);
+
+      return {
+        ...state,
+        columns: {
+          ...state.columns,
+          [sourceColumnId]: {
+            ...sourceColumn,
+            cardIds: removingCardIdFromSource,
+          },
+          [destinationColumnId]: {
+            ...destinationColumn,
+            cardIds: updatedDestinationCardIds,
+          },
+        },
+      }
+
     default: return state
   }
 }

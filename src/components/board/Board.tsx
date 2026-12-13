@@ -3,11 +3,13 @@ import Column from '../column/Column';
 
 
 interface BoardProps extends KanbanState {
-  onAddCard: (columnId: string) => void
-  onEdit: (columnId: string) => void
+  onAddCard: (id: string) => void
+  onEdit: (id: string) => void
+  onDelete: (id: string) => void
+  onMoveCard: (payload: any) => void
 }
 
-function Board({ board, columns, cards, onAddCard, onEdit }: BoardProps) {
+function Board({ board, columns, cards, onAddCard, onEdit, onDelete, onMoveCard }: BoardProps) {
 
   return (
     <>
@@ -21,6 +23,8 @@ function Board({ board, columns, cards, onAddCard, onEdit }: BoardProps) {
               cards={cards}
               onAddCard={onAddCard}
               onEdit={onEdit}
+              onDelete={onDelete}
+              onMoveCard={onMoveCard}
             />
           ))
         }

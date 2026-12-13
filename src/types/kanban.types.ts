@@ -22,3 +22,10 @@ export interface KanbanState {
   columns: Record<string, Columns>
   cards: Record<string, ICards>
 }
+
+export interface MoveCardPayload {
+  cardId: string
+  sourceColumnId: string
+  destinationColumnId: string
+  destinationIndex: number
+}
